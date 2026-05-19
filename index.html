@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Khánh Duy ❤️ Thanh Nguyệt</title>
+
+<style>
+
+/* =========================
+   ROOT
+========================= */
+
+:root{
+    --primary:#ff4d6d;
+    --secondary:#ff8fa3;
+    --light:#fff0f3;
+    --bg1:#fff0f5;
+    --bg2:#ffe5ec;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--bg1),
+        var(--bg2)
+    );
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+    position:relative;
+
+    padding:
+    max(20px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+
+    z-index:999999;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffccd5,
+        #ffe5ec,
+        #fff0f3
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    animation:introHide 1.5s ease forwards;
+    animation-delay:4.5s;
+}
+
+.unlock-container{
+    text-align:center;
+    animation:introScale 1.2s ease;
+    padding:20px;
+}
+
+.heart-lock{
+    font-size:82px;
+    margin-bottom:25px;
+
+    animation:
+    heartShake 0.8s ease infinite;
+}
+
+.unlock-title{
+    font-size:34px;
+    color:var(--primary);
+    margin-bottom:12px;
+}
+
+.unlock-text{
+    color:#666;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.unlock-bar{
+    width:260px;
+    height:10px;
+
+    background:#ffd6de;
+
+    border-radius:30px;
+    overflow:hidden;
+
+    margin:auto;
+}
+
+.unlock-progress{
+    width:0%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff4d6d,
+        #ff8fa3
+    );
+
+    border-radius:30px;
+
+    animation:loadingUnlock 3s linear forwards;
+}
+
+@keyframes loadingUnlock{
+    from{
+        width:0%;
+    }
+    to{
+        width:100%;
+    }
+}
+
+@keyframes heartShake{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(-8deg);}
+    50%{transform:rotate(8deg);}
+    75%{transform:rotate(-8deg);}
+    100%{transform:rotate(0deg);}
+}
+
+@keyframes heartOpen{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.5);
+    }
+
+    100%{
+        transform:scale(1.2);
+        filter:drop-shadow(0 0 30px #ff4d6d);
+    }
+
+}
+
+@keyframes introScale{
+
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+@keyframes introHide{
+
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+
+}
+
+/* =========================
+   HEARTS BG
+========================= */
+
+.hearts-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    width:100%;
+    max-width:450px;
+
+    background:
+    rgba(255,255,255,0.92);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:30px;
+
+    padding:30px 24px;
+
+    text-align:center;
+
+    box-shadow:
+    0 10px 35px rgba(255,77,109,0.2);
+
+    animation:cardFade 1.2s ease;
+}
+
+@keyframes cardFade{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   COUPLE
+========================= */
+
+.couple-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.person{
+    flex:1;
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid var(--secondary);
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.15);
+
+    transition:0.4s;
+}
+
+.avatar:hover{
+    transform:scale(1.08) rotate(3deg);
+}
+
+.name{
+    margin-top:10px;
+    font-weight:bold;
+    color:#2f3542;
+    font-size:16px;
+}
+
+.location{
+    font-size:12px;
+    color:#777;
+}
+
+.main-heart{
+    font-size:40px;
+    animation:heartBeat 1s infinite;
+}
+
+@keyframes heartBeat{
+
+    0%{transform:scale(1);}
+    50%{transform:scale(1.25);}
+    100%{transform:scale(1);}
+
+}
+
+.title{
+    color:var(--primary);
+    font-size:30px;
+    margin:12px 0;
+}
+
+/* =========================
+   TIMER
+========================= */
+
+#timer{
+
+    margin-top:22px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:12px;
+}
+
+.time-box{
+
+    background:var(--light);
+
+    border-radius:18px;
+
+    padding:15px 10px;
+
+    box-shadow:
+    0 4px 10px rgba(255,77,109,0.08);
+}
+
+.number{
+    display:block;
+    font-size:24px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+.label{
+    display:block;
+    margin-top:5px;
+    font-size:13px;
+    color:#666;
+}
+
+/* =========================
+   MAP
+========================= */
+
+.map-section{
+    margin-top:25px;
+    border-top:2px dashed #ffb3c1;
+    padding-top:20px;
+}
+
+.distance-bar{
+
+    height:5px;
+
+    background:
+    linear-gradient(
+        to right,
+        #70a1ff,
+        var(--secondary)
+    );
+
+    border-radius:20px;
+
+    position:relative;
+
+    margin-bottom:15px;
+}
+
+.distance-bar::after{
+
+    content:'✈️';
+
+    position:absolute;
+
+    left:50%;
+    top:-12px;
+
+    transform:translateX(-50%);
+}
+
+.location-info{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:5px;
+
+    font-size:14px;
+    font-weight:bold;
+}
+
+.quote{
+    margin-top:20px;
+    color:#57606f;
+    line-height:1.6;
+    font-style:italic;
+}
+
+/* =========================
+   CURSOR HEART
+========================= */
+
+.cursor-heart{
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+
+    animation:floatUp 1s linear forwards;
+}
+
+@keyframes floatUp{
+
+    0%{
+        opacity:1;
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:
+        translate(-50%,-120px)
+        scale(2)
+        rotate(20deg);
+    }
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media screen and (max-width:768px){
+
+    body{
+        align-items:flex-start;
+    }
+
+    .card{
+        padding:22px 18px;
+        border-radius:24px;
+    }
+
+    .avatar{
+        width:74px;
+        height:74px;
+    }
+
+    .main-heart{
+        font-size:32px;
+    }
+
+    .title{
+        font-size:25px;
+    }
+
+    .name{
+        font-size:14px;
+    }
+
+    .location{
+        font-size:11px;
+    }
+
+    #timer{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .time-box{
+        padding:14px 8px;
+    }
+
+    .number{
+        font-size:21px;
+    }
+
+    .label{
+        font-size:12px;
+    }
+
+    .location-info{
+        font-size:12px;
+    }
+
+    .quote{
+        font-size:13px;
+    }
+
+    .heart-lock{
+        font-size:65px;
+    }
+
+    .unlock-title{
+        font-size:26px;
+    }
+
+    .unlock-bar{
+        width:210px;
+    }
+
+}
+
+/* iPhone nhỏ */
+
+@media screen and (max-width:390px){
+
+    .avatar{
+        width:64px;
+        height:64px;
+    }
+
+    .title{
+        font-size:22px;
+    }
+
+    .main-heart{
+        font-size:26px;
+    }
+
+    .number{
+        font-size:18px;
+    }
+
+    .quote{
+        font-size:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     INTRO
+========================= -->
+
+<div id="intro">
+
+    <div class="unlock-container">
+
+        <div class="heart-lock">
+            🔒❤️
+        </div>
+
+        <h1 class="unlock-title">
+            Khánh Duy & Thanh Nguyệt
+        </h1>
+
+        <p class="unlock-text">
+            Đang mở khóa tình yêu...
+        </p>
+
+        <div class="unlock-bar">
+            <div class="unlock-progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     HEARTS
+========================= -->
+
+<div class="hearts-bg" id="hearts"></div>
+
+<!-- =========================
+     CARD
+========================= -->
+
+<div class="card">
+
+    <div class="couple-container">
+
+        <div class="person">
+            <img src="xinh gái.jpg" class="avatar">
+            <div class="name">Thanh Nguyệt</div>
+            <div class="location">📍 Ninh Bình</div>
+        </div>
+
+        <div class="main-heart">❤️</div>
+
+        <div class="person">
+            <img src="Duy.jpg" class="avatar">
+            <div class="name">Hoàng Khánh Duy</div>
+            <div class="location">📍 Long Khánh</div>
+        </div>
+
+    </div>
+
+    <h1 class="title">
+        Love Forever
+    </h1>
+
+    <p style="color:#666;font-size:14px;">
+        Chúng mình đã bên nhau được
+    </p>
+
+    <div id="timer">
+
+        <div class="time-box">
+            <span class="number" id="years">0</span>
+            <span class="label">Năm</span>
+        </div>
+
+        <div class="time-box">
+            <span class="number" id="days">0</span>
+            <span class="label">Ngày</span>
+        </div>
+
+        <div class="time-box">
+            <span class="number" id="hours">0</span>
+            <span class="label">Giờ</span>
+        </div>
+
+        <div class="time-box">
+            <span class="number" id="minutes">0</span>
+            <span class="label">Phút</span>
+        </div>
+
+        <div class="time-box">
+            <span class="number" id="seconds">0</span>
+            <span class="label">Giây</span>
+        </div>
+
+    </div>
+
+    <div class="map-section">
+
+        <div class="distance-bar"></div>
+
+        <div class="location-info">
+            <span>📍 Ninh Bình</span>
+            <span style="color:var(--primary);">
+                1,400 km
+            </span>
+            <span>📍 Long Khánh</span>
+        </div>
+
+    </div>
+
+    <p class="quote">
+        “Khoảng cách sẽ không xa nếu chúng ta xem nhau là tất cả.”
+    </p>
+
+</div>
+
+<script>
+
+/* =========================
+   INTRO UNLOCK
+========================= */
+
+setTimeout(()=>{
+
+    const lock =
+    document.querySelector('.heart-lock');
+
+    lock.innerHTML = '❤️';
+
+    lock.style.animation =
+    'heartOpen 1s ease forwards';
+
+},3000);
+
+/* =========================
+   LOVE TIMER
+========================= */
+
+const startDate =
+new Date(2025,11,28);
+
+function updateTimer(){
+
+    const now = new Date();
+
+    let years =
+    now.getFullYear()
+    - startDate.getFullYear();
+
+    const notYet =
+
+    now.getMonth()
+    < startDate.getMonth()
+
+    ||
+
+    (
+        now.getMonth()
+        === startDate.getMonth()
+
+        &&
+
+        now.getDate()
+        < startDate.getDate()
+    );
+
+    if(notYet){
+        years--;
+    }
+
+    const passedYearsDate =
+    new Date(startDate);
+
+    passedYearsDate.setFullYear(
+        startDate.getFullYear()
+        + years
+    );
+
+    const diff =
+    now - passedYearsDate;
+
+    const days =
+    Math.floor(
+        diff /
+        (1000*60*60*24)
+    );
+
+    const hours =
+    Math.floor(
+        (diff/(1000*60*60))%24
+    );
+
+    const minutes =
+    Math.floor(
+        (diff/(1000*60))%60
+    );
+
+    const seconds =
+    Math.floor(
+        (diff/1000)%60
+    );
+
+    document.getElementById('years')
+    .innerText = years;
+
+    document.getElementById('days')
+    .innerText = days;
+
+    document.getElementById('hours')
+    .innerText = hours;
+
+    document.getElementById('minutes')
+    .innerText = minutes;
+
+    document.getElementById('seconds')
+    .innerText = seconds;
+}
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+/* =========================
+   HEART RAIN
+========================= */
+
+function createHeart(){
+
+    const heart =
+    document.createElement('div');
+
+    heart.innerHTML = '❤️';
+
+    heart.style.position = 'fixed';
+
+    heart.style.left =
+    Math.random()*100 + 'vw';
+
+    heart.style.top = '-20px';
+
+    heart.style.fontSize =
+    (Math.random()*15+10)+'px';
+
+    heart.style.opacity =
+    Math.random();
+
+    heart.style.transition =
+    'transform 6s linear, top 6s linear';
+
+    document.getElementById('hearts')
+    .appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.style.top='100vh';
+
+        heart.style.transform=
+        `
+        translateX(${Math.random()*100-50}px)
+        rotate(${Math.random()*360}deg)
+        `;
+
+    },100);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+}
+
+setInterval(createHeart,400);
+
+/* =========================
+   CURSOR HEART
+========================= */
+
+function createCursorHeart(x,y){
+
+    const heart =
+    document.createElement('div');
+
+    const hearts =
+    ['❤️','💖','💕','💘'];
+
+    heart.className =
+    'cursor-heart';
+
+    heart.innerHTML =
+    hearts[
+        Math.floor(
+            Math.random()*hearts.length
+        )
+    ];
+
+    heart.style.left = x+'px';
+    heart.style.top = y+'px';
+
+    heart.style.fontSize =
+    (Math.random()*10+16)+'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },1000);
+
+}
+
+document.addEventListener(
+'mousemove',
+(e)=>{
+
+    createCursorHeart(
+        e.clientX,
+        e.clientY
+    );
+
+});
+
+document.addEventListener(
+'touchmove',
+(e)=>{
+
+    const touch =
+    e.touches[0];
+
+    createCursorHeart(
+        touch.clientX,
+        touch.clientY
+    );
+
+});
+
+</script>
+
+</body>
+</html>
